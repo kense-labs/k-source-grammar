@@ -1,6 +1,6 @@
 # k-source-grammar
 
-K0917 · 语法描述生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0917 · 语法描述生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LL(1) 上下文无关文法预检与构建器，检测直接左递归（A -> A ...）与未定义非终结符引用，生成产生式计数。
 
@@ -11,7 +11,7 @@ LL(1) 上下文无关文法预检与构建器，检测直接左递归（A -> A .
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import source_grammar;`：
 
 ```sh
-k add kense-labs/k-source-grammar --version "^0.1.0"
+k add kense-labs/k-source-grammar --version "^0.1.1"
 k lock
 k audit
 ```
