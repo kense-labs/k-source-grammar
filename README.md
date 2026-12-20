@@ -1,9 +1,35 @@
 # k-source-grammar
 
-**规划中 · Planned** · K0917 · P3 · [MIT](LICENSE)
+K0917 · 语法描述生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的语法描述生成库，属于「开发与运维 / 编程语言工具」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+LL(1) 上下文无关文法预检与构建器，检测直接左递归（A -> A ...）与未定义非终结符引用，生成产生式计数。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/source.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`source_grammar.k`](source_grammar.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import source_grammar;`：
+
+```sh
+k add kense-labs/k-source-grammar --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](source_grammar.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：3 非终结符文法产生式首符号矩阵共 27 组 LL(1) 左递归校验。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
