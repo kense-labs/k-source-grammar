@@ -1,7 +1,7 @@
 namespace source_grammar;
 
 import std;
-import .internal.core;
+import .internal.source_grammar_core;
 
 struct ParserTable {
     ok:                  bool = false,
@@ -23,7 +23,7 @@ fn build_parser(n: i64, first_sym: const i64[:]) -> ParserTable {
         return ParserTable { ok: false, rc: 1, .. };
     }
     for i in 0..n {
-        if !core::valid_sym(first_sym[i], n) {
+        if !source_grammar_core::valid_sym(first_sym[i], n) {
             return ParserTable { ok: false, rc: 1, .. };
         }
         if first_sym[i] == i {

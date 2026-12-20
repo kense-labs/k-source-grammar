@@ -1,4 +1,4 @@
-namespace core;
+namespace source_grammar_core;
 
 import std;
 
